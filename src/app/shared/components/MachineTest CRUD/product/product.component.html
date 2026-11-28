@@ -1,0 +1,85 @@
+<div class="row">
+    <div class="col-md-8 mt-4 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h2>Product CRUD</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" class="form-control" #productNameRef>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="number" class="form-control" #priceRef>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select #categoryRef class="form-control">
+                        <option *ngFor="let category of categoriesArr" [value]="category">
+                            {{category}}
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productImg">Product Image</label>
+                    <input type="text" class="form-control" #productImgRef>
+                </div>
+                <div class="form-group">
+                    <label for="isAvailable">Is Available</label>
+                    <select class="form-control" #isAvailableRef>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button
+                    (click)="onProductAdd()"
+                     *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Product</button>
+                    <button
+                    (click)="onProductUpdate()"
+                     *ngIf="isInEditMode" mat-raised-button color="warn" class="w-100">Update Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="productArr.length > 0; noProductData">
+        <div class="col-md-3 mt-4" *ngFor="let p of productArr; trackBy : trackById">
+            <div class="card h-100">
+
+                <div class="card-body prodCard">
+                    <figure>
+                        <img [src]="p.productImg" [alt]="p.productName">
+                    </figure>
+                    <h2>{{p.productName}}</h2>
+                    <h3>Price: {{p.price}}</h3>
+                    <h3>Category: {{p.category}}</h3>
+                    <span class="badge w-100 p-2" [ngClass]="({
+                        'badge-success' : p.isAvailable,
+                        'badge-danger' : !p.isAvailable
+                    })">
+                        {{p.isAvailable ? 'Available' : 'Out of Stock'}}
+                    </span>
+
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button
+                    (click)="onProdctEdit(p)"
+                     mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                    [disabled]="isInEditMode && p.id === editId"
+                    (click)="onProductDelete(p.id)"
+                     mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <ng-template #noProductData>
+        <p class="alert alert-info text-danger">No Product Added Yet!!!</p>
+    </ng-template>
+
+</div>

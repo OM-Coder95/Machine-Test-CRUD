@@ -1,0 +1,112 @@
+<div class="row">
+    <div class="col-md-8 mt-4 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h2>
+                    Student CRUD
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="fname">First Name</label>
+                    <input type="text" class="form-control" #fNameRef>
+                </div>
+                <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" class="form-control" #lNameRef>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" #emailRef>
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact</label>
+                    <input type="number" class="form-control" #contactRef>
+                </div>
+                <div class="form-group">
+                    <label for="isActive">Is Active</label>
+                    <select class="form-control" #isActiveRef>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button *ngIf="!isInEditMode" (click)="onStudentAdd()" mat-raised-button color="primary"
+                        class="w-100">Add
+                        Student</button>
+                    <button *ngIf="isInEditMode" (click)="onStudentUpdate()" mat-raised-button color="warn"
+                        class="w-100">Update
+                        Student</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-md-10 mt-4 offset-md-1">
+        <div class="card" *ngIf="studentArr.length > 0; else NoStudentData">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="text-center">
+                                <th>Sr. No.</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Is Active</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-center" *ngFor="let stu of studentArr; let i = index; trackBy : trackById">
+                                <td>
+                                    {{i + 1}}
+                                </td>
+                                <td>
+                                    {{stu.fName}} {{stu.lName}}
+                                </td>
+                                <td>
+                                    {{stu.email}}
+                                </td>
+                                <td>
+                                    {{stu.contact}}
+                                </td>
+                                <td>
+                                    <span class="badge p-2" [ngClass]="({
+                                        'badge-success' : stu.isActive,
+                                        'badge-danger' : !stu.isActive
+                                    })">
+                                        {{stu.isActive ? 'Active' : 'In-active'}}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button
+                                    (click)="onStudentEdit(stu)"
+                                     mat-mini-fab color="primary">
+                                        <mat-icon>
+                                            edit
+                                        </mat-icon>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                    [disabled]="isInEditMode && stu.id === editId"
+                                     (click)="onStudentDelete(stu.id)" mat-mini-fab color="warn">
+                                        <mat-icon>
+                                            delete
+                                        </mat-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <ng-template #NoStudentData>
+            <p class="alert alert-info text-danger">No Student added yet!!!</p>
+        </ng-template>
+    </div>
+</div>

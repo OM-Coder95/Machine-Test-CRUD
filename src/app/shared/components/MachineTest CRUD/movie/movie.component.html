@@ -1,0 +1,114 @@
+<div class="row">
+    <div class="col-md-8 mt-4 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h2>Movie CRUD</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="movieName">Movie Name</label>
+                            <input type="text" class="form-control" #movieNameRef>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="director">Director</label>
+                            <input type="text" class="form-control" #directorRef>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="genre">genre</label>
+                            <select class="form-control" #genreRef>
+                                <option *ngFor="let genre of genresArr" [value]="genre">{{genre}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="rating">Rating</label>
+                            <select class="form-control" #ratingRef>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="releaseYear">Release Year</label>
+                    <input type="date" class="form-control" #releaseYearRef>
+                </div>
+
+                <div class="form-group">
+                    <label for="poster">Poster</label>
+                    <input type="text" class="form-control" #posterRef>
+                </div>
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea class="form-control" rows="4" #contentRef></textarea>
+                </div>
+                <div class="form-group">
+                    <button (click)="onMovieAdd()" *ngIf="!isInEditMode" mat-raised-button color="primary"
+                        class="w-100">Add Movie</button>
+                    <button (click)="onMovieUpdate()" *ngIf="isInEditMode" mat-raised-button color="warn"
+                        class="w-100">Update Movie</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="movieArr.length > 0; else noMovieData">
+        <div class="col-md-4 mt-4" *ngFor="let m of movieArr; trackBy : trackById">
+            <div class="card movieCard">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2>{{m.movieName}}</h2>
+                    <span class="badge p-2" [ngClass]="({
+                    'badge-success' : m.rating > 7,
+                    'badge-warning' : m.rating > 5 && m.rating <= 7,
+                    'badge-danger' : m.rating <= 5
+                })">
+                        {{m.rating}}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <figure>
+                        <img [src]="m.poster" [alt]="m.movieName">
+                        <figcaption>
+                            <h3 class="m-0 text-info">Director: {{m.director}}</h3>
+                            <h3 class="m-0">Genre: {{m.genre}}</h3>
+                            <h3 class="m-0">Release Year: {{m.releaseYear}}</h3>
+                            <p>
+                                {{m.content}}
+                            </p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button (click)="onMovieEdit(m)" mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button [disabled]="isInEditMode && m.id === editId" (click)="onMovieDelete(m.id)" mat-mini-fab
+                        color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <ng-template #noMovieData>
+        <p class="alert alert-info text-danger">No Movie Added yet!!!</p>
+    </ng-template>
+</div>

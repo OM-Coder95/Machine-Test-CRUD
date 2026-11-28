@@ -1,0 +1,63 @@
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2>Todo CRUD</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="todoName">Enter your Todo Name</label>
+                    <input type="text" class="form-control" #todoNameRef>
+                </div>
+                <div class="form-group">
+                    <label for="isCompleted">Is Completed</label>
+                    <select class="form-control" #isCompletedRef>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button (click)="onTodoAdd()" *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">
+                        Add Todo
+                    </button>
+                    <button (click)="onTodoUpdate()" *ngIf="isInEditMode" mat-raised-button color="warn" class="w-100">
+                        Update Todo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <ul class="list-group">
+                    <li *ngFor="let todo of todoArr; trackBy : trackById"
+                        class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input [checked]="todo.isCompleted" (click)="onStateChange(todo.todoId, $event)"
+                                type="checkbox">
+                            <strong>
+                                {{todo.todoItem}}
+                            </strong>
+                            <span class="badge p-2" [ngClass]="({
+                            'badge-success' : todo.isCompleted,
+                            'badge-danger' : !todo.isCompleted
+                        })">
+                                {{todo.isCompleted ? 'Completed' : "In-completed"}}
+                            </span>
+                        </div>
+                        <div>
+                            <button (click)="onTodoEdit(todo)" mat-mini-fab color="primary">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button [disabled]="isInEditMode && todo.todoId === editId"
+                                (click)="onTodoDelete(todo.todoId)" mat-mini-fab color="warn" class="ml-1">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
